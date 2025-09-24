@@ -1,0 +1,55 @@
+# Define your origin server as a backend
+[[backends]]
+  name = "origin-server"
+  url = "http://165.232.32.186"
+
+# Handle all routes with the proxy
+[[edge_functions]]
+  path = "/*"
+  function = "proxy"
+
+# Optional: Explicitly add /coldplay (redundant but clear)
+[[edge_functions]]
+  path = "/coldplay"
+  function = "proxy"
+
+[[edge_functions]]
+  path = "/coldplay/*"
+  function = "proxy"
+
+# Caching headers for static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    "Cache-Control" = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    "Cache-Control" = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    "Cache-Control" = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.jpg"
+  [headers.values]
+    "Cache-Control" = "public, max-age=2592000"
+
+[[headers]]
+  for = "*.png"
+  [headers.values]
+    "Cache-Control" = "public, max-age=2592000"
+
+# For HTML pages - minimal caching
+[[headers]]
+  for = "/"
+  [headers.values]
+    "Cache-Control" = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*/"
+  [headers.values]
+    "Cache-Control" = "public, max-age=0, must-revalidate"
